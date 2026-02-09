@@ -53,6 +53,8 @@ type RootProps = {
   walletPosition?: "header" | "footer" | null;
   /** Backend URL for the Aomi runtime */
   backendUrl?: string;
+  /** Optional prefix for localStorage keys to isolate multiple instances */
+  storageKeyPrefix?: string;
 };
 
 type HeaderProps = {
@@ -90,6 +92,7 @@ const Root: FC<RootProps> = ({
   style,
   walletPosition = "footer",
   backendUrl,
+  storageKeyPrefix,
 }) => {
   const resolvedBackendUrl =
     backendUrl ??
@@ -98,7 +101,7 @@ const Root: FC<RootProps> = ({
   const frameStyle: CSSProperties = { width, height, ...style };
 
   return (
-    <AomiRuntimeProvider backendUrl={resolvedBackendUrl}>
+    <AomiRuntimeProvider backendUrl={resolvedBackendUrl} storageKeyPrefix={storageKeyPrefix}>
         <SidebarProvider className="min-h-0 h-full">
           <div
             className={cn(

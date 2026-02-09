@@ -171,6 +171,7 @@ export function AomiFrameWrapper({
       width={width}
       walletPosition={null}
       className="max-h-full rounded-2xl"
+      storageKeyPrefix={`aomi_${role}`}
     >
       <AomiFrame.Header />
       <AomiFrame.Composer
