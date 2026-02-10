@@ -278,10 +278,13 @@ Return ONLY valid JSON, no markdown code blocks."#,
             currency: parsed.currency.clone(),
         };
 
-        // Convert to smallest units (assuming 9 decimal places)
-        let size_units = (parsed.size * 1_000_000_000.0) as u64;
+        // Convert to smallest units
+        // Note: Using 1000 for testnet (vault has ~1M Plancks)
+        // For mainnet, use 1_000_000_000 (1e9) for proper decimal precision
+        let unit_multiplier = 1_000.0;
+        let size_units = (parsed.size * unit_multiplier) as u64;
         let max_debit = match (parsed.max_price, side) {
-            (Some(price), Side::Buy) => (price * parsed.size * 1_000_000_000.0) as u64,
+            (Some(price), Side::Buy) => (price * parsed.size * unit_multiplier) as u64,
             _ => u64::MAX,
         };
 
@@ -291,7 +294,7 @@ Return ONLY valid JSON, no markdown code blocks."#,
         let constraints = QuoteConstraints {
             quote_id,
             max_debit,
-            min_credit: parsed.min_price.map(|p| (p * parsed.size * 1_000_000_000.0) as u64),
+            min_credit: parsed.min_price.map(|p| (p * parsed.size * unit_multiplier) as u64),
             expiry_timestamp: expiry,
             allowed_sources: parsed.allowed_sources,
             max_staleness_secs: parsed.max_staleness_seconds,

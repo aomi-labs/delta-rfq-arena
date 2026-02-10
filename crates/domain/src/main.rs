@@ -433,8 +433,10 @@ async fn fill_quote(
     let local_laws_input = rfq_local_laws::RfqLocalLawsInput {
         constraints: quote.constraints.clone(),
         taker_owner_id: request.taker_owner_id.clone(),
-        fill_size: (request.size * 1_000_000_000.0) as u64,
-        fill_price: (request.price * request.size * 1_000_000_000.0) as u64,
+        // Note: Using 1000 as multiplier for testnet (vault has ~1M Plancks)
+        // For mainnet, use 1_000_000_000 (1e9) for proper decimal precision
+        fill_size: (request.size * 1_000.0) as u64,
+        fill_price: (request.price * request.size * 1_000.0) as u64,
         feed_evidence: request.feed_evidence.clone(),
         current_timestamp,
         transfer_leg_count: 2, // Assuming atomic DvP
